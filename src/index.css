@@ -1,0 +1,38 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F7F5F0;
+  --color-stone: #E8E4DC;
+  --color-ink: #1A1916;
+  --color-ink-light: #6B6860;
+  --color-accent: #C8873A;
+  --color-accent-pale: #F5EDE0;
+  --font-display: "DM Serif Display", "Georgia", serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink antialiased;
+    font-family: var(--font-body);
+  }
+
+  * {
+    @apply border-stone;
+  }
+}
+
+@keyframes skills-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
