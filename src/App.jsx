@@ -12,7 +12,7 @@ import { TelegramChatWidget } from "./components/TelegramChatWidget";
 
 export default function App() {
   return (
-    <div className="bg-cream text-ink">
+    <div className="page-enter min-h-screen overflow-x-hidden bg-page text-text motion-reduce:animate-none">
       <Navbar />
       <Hero />
       <About />

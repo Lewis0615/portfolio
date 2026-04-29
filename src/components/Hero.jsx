@@ -1,4 +1,11 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+import { SocialLinks } from "./SocialLinks";
+
 export function Hero() {
+  const vantaRef = useRef(null);
   const skills = [
     "UI Design",
     "UX Research",
@@ -10,84 +17,148 @@ export function Hero() {
     "Website Design",
   ];
 
+  useEffect(() => {
+    let isCancelled = false;
+    let vantaEffect = null;
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const existingScript = document.querySelector(`script[src="${src}"]`);
+
+        if (existingScript) {
+          if (existingScript.dataset.loaded === "true") {
+            resolve();
+            return;
+          }
+
+          if (src.includes("three.min.js") && window.THREE) {
+            existingScript.dataset.loaded = "true";
+            resolve();
+            return;
+          }
+
+          if (src.includes("vanta.net.min.js") && window.VANTA?.NET) {
+            existingScript.dataset.loaded = "true";
+            resolve();
+            return;
+          }
+
+          existingScript.addEventListener("load", () => resolve(), { once: true });
+          existingScript.addEventListener("error", () => reject(new Error(`Failed to load ${src}`)), { once: true });
+          return;
+        }
+
+        const script = document.createElement("script");
+        script.src = src;
+        script.async = true;
+        script.addEventListener("load", () => {
+          script.dataset.loaded = "true";
+          resolve();
+        }, { once: true });
+        script.addEventListener("error", () => reject(new Error(`Failed to load ${src}`)), { once: true });
+        document.head.appendChild(script);
+      });
+    }
+
+    async function setupVanta() {
+      if (!vantaRef.current || !window.VANTA?.NET) {
+        await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js");
+        await loadScript("https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js");
+      }
+
+      if (isCancelled || !vantaRef.current || !window.VANTA?.NET) {
+        return;
+      }
+
+      vantaEffect = window.VANTA.NET({
+        el: vantaRef.current,
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200,
+        minWidth: 200,
+        scale: 1,
+        scaleMobile: 1,
+        color: 0x245893,
+        backgroundColor: 0x000000,
+      });
+    }
+
+    setupVanta().catch(() => {
+      if (vantaRef.current) {
+        vantaRef.current.style.background = "radial-gradient(circle at top, rgba(59, 130, 246, 0.18), transparent 28%), #0a0a0f";
+      }
+    });
+
+    return () => {
+      isCancelled = true;
+
+      if (vantaEffect?.destroy) {
+        vantaEffect.destroy();
+      }
+    };
+  }, []);
+
   return (
-    <section id="hero" className="relative flex min-h-screen items-center border-b border-stone bg-cream px-5 md:px-8">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 py-8 lg:gap-14 lg:py-12">
-        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-          <div className="space-y-7">
-          <span className="inline-flex w-fit rounded-full border border-accent/30 bg-accent-pale px-4 py-2 text-xs font-medium uppercase tracking-[0.25em] text-accent animate-fade-up [animation-delay:100ms]">
-            UI/UX Designer & Web Designer • Philippines
-          </span>
+    <section id="hero" className="ui-section relative isolate overflow-hidden border-b border-border/80 px-4 pt-28 sm:px-5 md:px-6 lg:pt-32">
+      <div ref={vantaRef} className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true" />
+      <div className="absolute inset-0 z-[1] bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.12),transparent_28%),linear-gradient(180deg,rgba(10,10,15,0.08),rgba(10,10,15,0.88))]" aria-hidden="true" />
+      <div className="ui-shell relative z-10 flex w-full flex-col gap-12 pb-8 lg:gap-16 lg:pb-12">
+        <div className="flex justify-center">
+          <div className="relative w-full max-w-5xl">
+            <span className="pointer-events-none absolute left-1/2 top-[-20px] z-[1] -translate-x-1/2 whitespace-nowrap text-[clamp(2.9rem,8vw,8rem)] font-black leading-none tracking-[-0.08em] text-[rgba(38, 86, 163, 0.16)] drop-shadow-[0_0_18px_rgba(59,130,246,0.12)] sm:top-[-30px] sm:text-[clamp(3.5rem,9vw,8rem)]">
+              John Lewis Oliquiano
+            </span>
 
-          <h1 className="max-w-3xl text-5xl leading-[0.98] text-ink animate-fade-up md:text-7xl [animation-delay:200ms]">
-            <span className="font-display">John Lewis </span>
-            <span className="font-display text-accent">Oliquiano</span>
-          </h1>
-
-          <p className="max-w-2xl text-base leading-8 text-ink-light animate-fade-up md:text-lg [animation-delay:350ms]">
-            Designing thoughtful digital experiences that blend clear user journeys, polished interfaces, and product decisions that move real business outcomes.
-          </p>
-
-          <div className="flex flex-wrap gap-4 animate-fade-up [animation-delay:500ms]">
-            <a
-              href="#projects"
-              className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition hover:-translate-y-px"
-            >
-              View projects
-            </a>
-            <a
-              href="#contact"
-              className="rounded-full border border-stone bg-white px-6 py-3 text-sm font-medium text-ink transition hover:-translate-y-px hover:border-accent"
-            >
-              Get in touch
-            </a>
-          </div>
-          </div>
-
-          <div className="relative flex h-full items-end justify-center animate-fade-up [animation-delay:700ms]">
-            {/* Decorative Background Elements */}
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              {/* Large accent blob background */}
-              <div className="absolute -bottom-20 -right-10 h-96 w-96 rounded-full bg-accent/8 blur-3xl"></div>
-
-              {/* Accent circle accent element */}
-              <div className="absolute -left-24 -top-32 h-64 w-64 rounded-full border-2 border-accent/20 opacity-60"></div>
-
-              {/* Stone accent floating shapes */}
-              <div className="absolute -bottom-10 -left-20 h-40 w-40 rounded-3xl bg-stone/10 blur-2xl rotate-45"></div>
-
-              {/* Accent line accent */}
-              <svg className="absolute -right-32 -top-20 h-96 w-96 opacity-30" viewBox="0 0 200 200">
-                <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-accent" strokeDasharray="5,5" />
-                <circle cx="100" cy="100" r="120" fill="none" stroke="currentColor" strokeWidth="1" className="text-accent/30" />
-              </svg>
-
-              {/* Accent corner accent */}
-              <div className="absolute right-0 top-10 h-32 w-32 border-r-2 border-t-2 border-accent/20"></div>
-            </div>
-
-            {/* Portrait Image */}
-            <div className="relative z-10">
-              <img
-                src="/portrait.png"
-                alt="Portrait of John Lewis Oliquiano"
-                loading="lazy"
-                className="h-[85vh] max-h-[700px] w-auto object-contain object-bottom"
-              />
-            </div>
+            <img
+              src="/portrait.png"
+              alt="Portrait of John Lewis Oliquiano"
+              loading="lazy"
+              className="relative z-[2] mx-auto mt-[60px] block h-[clamp(24rem,58vw,36rem)] w-full max-w-[28rem] object-contain object-bottom sm:max-w-[32rem] sm:h-[clamp(26rem,52vw,39rem)] lg:max-w-[34rem]"
+              style={{ WebkitMaskImage: "linear-gradient(to bottom, black 60%, transparent 100%)", maskImage: "linear-gradient(to bottom, black 60%, transparent 100%)" }}
+            />
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[2rem] px-5 py-4">
-          <div className="mb-3 flex items-center justify-between gap-4">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+          <div className="space-y-4 text-center lg:text-left">
+            
+            <div className="h-1 w-20 rounded-full bg-accent" />
+            <p className="fluid-body mx-auto max-w-2xl text-muted lg:mx-0">
+              Designing thoughtful digital experiences that blend clear user journeys, polished interfaces, and product decisions that move real business outcomes.
+            </p>
           </div>
+
+          <div className="flex flex-col items-center gap-4 lg:items-end">
+            <div className="flex flex-wrap justify-center gap-4 lg:justify-end">
+              <a
+                href="#projects"
+                className="ui-button border border-accent/50 bg-accent px-6 text-sm font-medium text-white"
+              >
+                View Projects
+              </a>
+              <a
+                href="#contact"
+                className="ui-button border border-border bg-surface px-6 text-sm font-medium text-text hover:border-accent"
+              >
+                Contact Me
+              </a>
+            </div>
+
+            <SocialLinks className="justify-center lg:justify-end" />
+          </div>
+        </div>
+
+        <div className="relative overflow-hidden rounded-[1.75rem] border border-border/35 bg-transparent px-4 py-4 sm:px-5">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-page via-page/80 to-transparent sm:w-28" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-page via-page/80 to-transparent sm:w-28" aria-hidden="true" />
 
           <div className="relative overflow-hidden">
             <div className="flex w-max gap-4 animate-[skills-marquee_24s_linear_infinite] motion-reduce:animate-none">
               {[...skills, ...skills].map((skill, index) => (
                 <span
                   key={`${skill}-${index}`}
-                  className="inline-flex shrink-0 items-center rounded-full border border-accent/20 bg-accent-pale px-4 py-2 text-sm font-medium text-ink"
+                  className="ui-tag shrink-0"
                 >
                   {skill}
                 </span>

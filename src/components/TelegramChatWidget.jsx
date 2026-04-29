@@ -46,13 +46,13 @@ export function TelegramChatWidget() {
   return (
     <div className="fixed bottom-6 right-5 z-[60] md:right-8">
       {isOpen ? (
-        <div className="mb-3 w-[min(22rem,calc(100vw-2.5rem))] overflow-hidden rounded-2xl border border-[#229ED9]/30 bg-white shadow-[0_16px_45px_rgba(34,158,217,0.28)]">
-          <div className="flex items-center justify-between bg-[#229ED9] px-4 py-3 text-white">
+        <div className="mb-3 w-[min(22rem,calc(100vw-2.5rem))] overflow-hidden rounded-2xl border border-accent/30 bg-surface shadow-[0_16px_45px_rgba(59,130,246,0.18)]">
+          <div className="flex items-center justify-between bg-accent px-4 py-3 text-white">
             <p className="text-sm font-medium">Chat on Telegram</p>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="rounded-md px-2 py-1 text-xs transition hover:bg-white/15"
+              className="min-h-11 rounded-md px-3 py-2 text-xs transition duration-300 hover:bg-white/15"
               aria-label="Close Telegram chat widget"
             >
               Close
@@ -60,12 +60,12 @@ export function TelegramChatWidget() {
           </div>
 
           <form onSubmit={handleSubmit} className="grid gap-3 p-4">
-            <label className="text-xs font-medium uppercase tracking-[0.12em] text-ink-light">
+            <label className="text-xs font-medium uppercase tracking-[0.12em] text-muted">
               Recipient Number
               <select
                 value={selectedNumber}
                 onChange={(event) => setSelectedNumber(event.target.value)}
-                className="mt-2 h-10 w-full rounded-xl border border-stone bg-cream px-3 text-sm text-ink outline-none transition focus:border-[#229ED9]"
+                className="ui-input mt-2 w-full"
               >
                 {TELEGRAM_NUMBERS.map((number) => (
                   <option key={number} value={number}>
@@ -75,28 +75,28 @@ export function TelegramChatWidget() {
               </select>
             </label>
 
-            <label className="text-xs font-medium uppercase tracking-[0.12em] text-ink-light">
+            <label className="text-xs font-medium uppercase tracking-[0.12em] text-muted">
               Message
               <textarea
                 rows={4}
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
                 placeholder="Type your message and send it to Telegram"
-                className="mt-2 w-full resize-none rounded-xl border border-stone bg-cream px-3 py-2 text-sm text-ink outline-none transition focus:border-[#229ED9]"
+                className="ui-input mt-2 w-full resize-none"
               />
             </label>
 
             <button
               type="submit"
               disabled={!message.trim() || isSending}
-              className="rounded-full bg-[#229ED9] px-4 py-2.5 text-sm font-medium text-white transition hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-50"
+              className="ui-button border border-accent/40 bg-accent px-4 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-none"
             >
               {isSending ? "Sending..." : "Send to Telegram"}
             </button>
-            <p className="text-xs text-ink-light">
+            <p className="text-xs text-muted">
               Messages are sent directly from this widget.
             </p>
-            {statusMessage ? <p className="text-xs text-ink-light">{statusMessage}</p> : null}
+            {statusMessage ? <p className="text-xs text-muted">{statusMessage}</p> : null}
           </form>
         </div>
       ) : null}
@@ -105,9 +105,9 @@ export function TelegramChatWidget() {
         type="button"
         onClick={() => setIsOpen((current) => !current)}
         aria-label="Open Telegram chat widget"
-        className="group inline-flex items-center gap-3 rounded-full bg-[#229ED9] px-4 py-3 text-white shadow-[0_12px_30px_rgba(34,158,217,0.35)] transition hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(34,158,217,0.45)]"
+        className="group ui-button relative inline-flex items-center gap-3 border border-accent/30 bg-accent px-4 text-white shadow-[0_12px_30px_rgba(59,130,246,0.28)]"
       >
-        <span className="pointer-events-none absolute -left-2 top-1/2 hidden -translate-y-1/2 -translate-x-full whitespace-nowrap rounded-full bg-ink px-3 py-1 text-xs font-medium text-white opacity-0 transition group-hover:opacity-100 md:block">
+        <span className="pointer-events-none absolute -left-2 top-1/2 hidden -translate-y-1/2 -translate-x-full whitespace-nowrap rounded-full bg-page px-3 py-1 text-xs font-medium text-text opacity-0 transition duration-300 group-hover:opacity-100 md:block">
           Chat on Telegram
         </span>
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
